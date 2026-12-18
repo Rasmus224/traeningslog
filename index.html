@@ -39,6 +39,31 @@
         <label for="nyNoter">Noter</label>
         <input type="text" id="nyNoter" placeholder="fx Bendag">
 
+        <fieldset>
+          <legend>Øvelser i passet</legend>
+
+          <label for="nyOvelse">Øvelse</label>
+          <select id="nyOvelse"></select>
+
+          <div class="tre">
+            <div>
+              <label for="nySaet">Sæt</label>
+              <input type="number" id="nySaet" min="1" step="1" value="3">
+            </div>
+            <div>
+              <label for="nyReps">Reps</label>
+              <input type="number" id="nyReps" min="1" step="1" value="10">
+            </div>
+            <div>
+              <label for="nyVaegt">Vægt (kg)</label>
+              <input type="number" id="nyVaegt" min="0" step="0.5" value="0">
+            </div>
+          </div>
+
+          <button type="button" id="tilfoejOvelseKnap" class="sekundaer">Tilføj øvelse</button>
+          <ul id="valgteOvelser" aria-live="polite"></ul>
+        </fieldset>
+
         <button id="gemKnap">Gem pas</button>
         <p id="fejlTekst"></p>
       </section>

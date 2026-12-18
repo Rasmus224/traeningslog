@@ -4,6 +4,9 @@
 
 var brugere = ["Mads", "Sara", "Emil", "Laura"];
 
+var ovelser = ["Bænkpres", "Squat", "Dødløft", "Pull-ups", "Skulderpres", "Biceps curl"];
+var valgteOvelser = [];
+
 var pasListe = [
   { bruger: "Mads", dato: "2026-11-30", varighed: 60, noter: "Pushdag",
     ovelser: [
@@ -39,6 +42,8 @@ var nyBruger = document.getElementById("nyBruger");
 var listeDiv = document.getElementById("pasListe");
 var antalTekst = document.getElementById("antalTekst");
 var fejlTekst = document.getElementById("fejlTekst");
+var nyOvelse = document.getElementById("nyOvelse");
+var valgteListe = document.getElementById("valgteOvelser");
 
 // ---------- FUNKTION 1: fyld dropdown-menuerne med brugere ----------
 function fyldBrugere() {
@@ -55,10 +60,74 @@ function fyldBrugere() {
   }
 }
 
+function fyldOvelser() {
+  for (var i = 0; i < ovelser.length; i++) {
+    var valg = document.createElement("option");
+    valg.value = ovelser[i];
+    valg.textContent = ovelser[i];
+    nyOvelse.appendChild(valg);
+  }
+}
+
 function tilfoejTabelcelle(række, tekst, overskrift) {
   var celle = document.createElement(overskrift ? "th" : "td");
   celle.textContent = tekst;
   række.appendChild(celle);
+}
+
+function visValgteOvelser() {
+  valgteListe.replaceChildren();
+
+  for (var i = 0; i < valgteOvelser.length; i++) {
+    var ovelse = valgteOvelser[i];
+    var punkt = document.createElement("li");
+    var detaljer = document.createElement("span");
+    detaljer.textContent = ovelse.navn + ": " + ovelse.saet + " x " + ovelse.reps + " á " + ovelse.vaegt + " kg";
+    punkt.appendChild(detaljer);
+
+    var fjernKnap = document.createElement("button");
+    fjernKnap.type = "button";
+    fjernKnap.className = "fjernOvelse";
+    fjernKnap.textContent = "Fjern";
+    fjernKnap.setAttribute("aria-label", "Fjern " + ovelse.navn);
+    fjernKnap.addEventListener("click", function(indeks) {
+      return function() {
+        fjernOvelse(indeks);
+      };
+    }(i));
+    punkt.appendChild(fjernKnap);
+    valgteListe.appendChild(punkt);
+  }
+}
+
+function tilfoejOvelse() {
+  var saetInput = document.getElementById("nySaet");
+  var repsInput = document.getElementById("nyReps");
+  var vaegtInput = document.getElementById("nyVaegt");
+  var saet = Number(saetInput.value);
+  var reps = Number(repsInput.value);
+  var vaegt = Number(vaegtInput.value);
+
+  if (!Number.isInteger(saet) || saet < 1 ||
+      !Number.isInteger(reps) || reps < 1 ||
+      vaegtInput.value === "" || !Number.isFinite(vaegt) || vaegt < 0) {
+    fejlTekst.textContent = "Sæt og reps skal være hele tal over 0, og vægt kan ikke være negativ.";
+    return;
+  }
+
+  fejlTekst.textContent = "";
+  valgteOvelser.push({
+    navn: nyOvelse.value,
+    saet: saet,
+    reps: reps,
+    vaegt: vaegt
+  });
+  visValgteOvelser();
+}
+
+function fjernOvelse(indeks) {
+  valgteOvelser.splice(indeks, 1);
+  visValgteOvelser();
 }
 
 // ---------- FUNKTION 2: vis træningspas ----------
@@ -126,7 +195,7 @@ function gemPas() {
   var varighed = Number(document.getElementById("nyVarighed").value);
   var noter = document.getElementById("nyNoter").value;
 
-  if (dato === "" || varighed <= 0) {
+  if (dato === "" || !Number.isFinite(varighed) || varighed <= 0) {
     fejlTekst.textContent = "Vælg en dato og en varighed over 0.";
     return;
   }
@@ -140,16 +209,21 @@ function gemPas() {
     dato: dato,
     varighed: varighed,
     noter: noter,
-    ovelser: []
+    ovelser: valgteOvelser.slice()
   });
 
+  valgteOvelser = [];
+  visValgteOvelser();
   brugerValg.value = nyBruger.value;
   visPas();
 }
 
 // ---------- START ----------
 document.getElementById("gemKnap").addEventListener("click", gemPas);
+document.getElementById("tilfoejOvelseKnap").addEventListener("click", tilfoejOvelse);
 brugerValg.addEventListener("change", visPas);
 
 fyldBrugere();
+fyldOvelser();
+visValgteOvelser();
 visPas();
