@@ -1,0 +1,92 @@
+/* Farver samlet ét sted, så de er nemme at ændre */
+:root {
+  --baggrund: #e8edf0;
+  --tekst: #14222e;
+  --hoved: #1f4e66;
+  --accent: #f2b705;
+  --hvid: #ffffff;
+  --linje: #c5d0d6;
+  --fejl: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--baggrund);
+  color: var(--tekst);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--hoved);
+  color: var(--hvid);
+  padding: 28px 32px;
+  border-bottom: 6px solid var(--accent);
+}
+header h1 { margin: 0; font-size: 2.4rem; }
+header p { margin: 4px 0 0; }
+
+main {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+aside section {
+  background: var(--hvid);
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--linje);
+}
+h2 { margin: 0 0 10px; font-size: 1.1rem; }
+
+label { display: block; margin-top: 10px; font-size: 0.9rem; }
+input, select {
+  width: 100%;
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid var(--linje);
+}
+button {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: var(--accent);
+  color: var(--tekst);
+  border: none;
+  cursor: pointer;
+}
+button:hover { background: #d9a504; }
+:focus-visible { outline: 3px solid var(--hoved); outline-offset: 2px; }
+
+#fejlTekst { color: var(--fejl); min-height: 1.4em; margin: 8px 0 0; }
+#antalTekst { margin: 10px 0 0; font-size: 0.9rem; }
+
+/* Et træningspas */
+.pas {
+  background: var(--hvid);
+  border: 1px solid var(--linje);
+  border-left: 8px solid var(--hoved);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.pas h3 { margin: 0; font-size: 1.3rem; }
+.pas .info { margin: 2px 0 10px; color: #4a5c68; }
+.pas.nyt { border-left-color: var(--accent); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 4px; border-top: 1px solid var(--linje); }
+th { font-size: 0.85rem; color: #4a5c68; }
+
+.tom { padding: 20px; background: var(--hvid); border: 1px dashed var(--linje); }
+
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+}

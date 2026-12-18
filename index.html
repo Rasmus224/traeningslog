@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Træningslog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Træningslog</h1>
+    <p>Hold styr på dine træningspas, øvelser, sæt og vægte.</p>
+  </header>
+
+  <main>
+
+    <!-- Venstre side: filter + formular -->
+    <aside>
+      <section>
+        <h2>Vis pas for</h2>
+        <select id="brugerValg">
+          <option value="alle">Alle brugere</option>
+        </select>
+        <p id="antalTekst"></p>
+      </section>
+
+      <section>
+        <h2>Tilføj træningspas</h2>
+        <label for="nyBruger">Bruger</label>
+        <select id="nyBruger"></select>
+
+        <label for="nyDato">Dato</label>
+        <input type="date" id="nyDato">
+
+        <label for="nyVarighed">Varighed (min)</label>
+        <input type="number" id="nyVarighed" min="1" value="60">
+
+        <label for="nyNoter">Noter</label>
+        <input type="text" id="nyNoter" placeholder="fx Bendag">
+
+        <button id="gemKnap">Gem pas</button>
+        <p id="fejlTekst"></p>
+      </section>
+    </aside>
+
+    <section id="pasListe"></section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
